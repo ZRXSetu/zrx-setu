@@ -1,12 +1,130 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ZRX Setu</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZRX Setu</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f0f2f5;color:#1c1e21;font-family:Arial,"Noto Sans Bengali",sans-serif}
+header{position:sticky;top:0;background:white;padding:10px 4%;display:flex;align-items:center;gap:12px;box-shadow:0 1px 4px #0002;z-index:5}
+.logo{font-size:25px;font-weight:bold;color:#1877f2}
+input,textarea{font:inherit}
+.search{background:#f0f2f5;border:0;border-radius:25px;padding:12px;width:min(35%,300px)}
+nav{display:flex;gap:22px;margin:auto;font-size:22px}
+nav a{color:#606770;text-decoration:none;padding:8px}
+nav a:first-child{color:#1877f2;border-bottom:3px solid #1877f2}
+main{max-width:1100px;margin:20px auto;padding:0 12px;display:grid;grid-template-columns:210px minmax(0,600px) 220px;gap:18px}
+.panel,.storyrow,.composer,.post{background:white;border-radius:10px;padding:15px;margin-bottom:15px}
+.menu{padding:12px 8px;border-radius:8px;font-weight:bold}
+.menu:hover{background:#e4e6eb}
+.storyrow{display:flex;gap:10px;overflow:auto}
+.story{min-width:100px;height:145px;border-radius:10px;background:linear-gradient(140deg,#1877f2,#8bc5ff);color:white;display:flex;align-items:end;padding:10px;font-weight:bold}
+.row{display:flex;align-items:center;gap:10px}
+.avatar{width:40px;height:40px;border-radius:50%;background:#dbeafe;color:#1764b0;display:grid;place-items:center;font-weight:bold;flex-shrink:0}
+#postText{width:100%;resize:vertical;border:0;background:#f0f2f5;border-radius:12px;padding:13px;margin-top:10px;min-height:70px}
+button{border:0;border-radius:7px;padding:10px 14px;background:#1877f2;color:white;font-weight:bold;cursor:pointer}
+.actions{display:flex;gap:8px;border-top:1px solid #ddd;padding-top:10px;margin-top:12px}
+.actions button{flex:1;background:#f0f2f5;color:#606770}
+.post p{white-space:pre-wrap;line-height:1.6}
+.commentbox{display:flex;gap:8px;margin-top:10px}
+.commentbox input{flex:1;min-width:0;border:0;border-radius:20px;background:#f0f2f5;padding:10px}
+.small{color:#65676b;font-size:13px}
+@media(max-width:850px){main{grid-template-columns:170px minmax(0,1fr)}.right{display:none}}
+@media(max-width:600px){header{padding:8px}.logo{font-size:20px}.search{width:auto;flex:1}nav{position:fixed;bottom:0;left:0;width:100%;justify-content:space-around;background:white;margin:0;z-index:5}.right,.left{display:none}main{display:block;margin:10px auto;padding:0 8px}.story{min-width:85px;height:120px}.actions button{padding:9px 4px;font-size:13px}body{padding-bottom:55px}}
+</style>
 </head>
 <body>
-  <h1>ZRX Setu</h1>
-  <p>মানুষের সংযোগের ঠিকানা</p>
+<header>
+  <div class="logo">ZRX Setu</div>
+  <input class="search" placeholder="ZRX Setu-তে খুঁজুন">
+  <nav aria-label="প্রধান মেনু">
+    <a href="#feed" title="হোম">⌂</a>
+    <a href="#friends" title="বন্ধু">♧</a>
+    <a href="#videos" title="ভিডিও">▶</a>
+    <a href="#messages" title="বার্তা">✉</a>
+  </nav>
+</header>
+
+<main>
+  <aside class="left">
+    <div class="panel">
+      <div class="menu">👤 আমার প্রোফাইল</div>
+      <div class="menu" id="friends">👥 বন্ধু</div>
+      <div class="menu" id="messages">💬 বার্তা</div>
+      <div class="menu" id="videos">🎬 ভিডিও</div>
+      <div class="menu">🔔 নোটিফিকেশন</div>
+      <div class="menu">⚙️ সেটিংস</div>
+    </div>
+  </aside>
+
+  <section id="feed">
+    <div class="storyrow">
+      <div class="story">＋ স্টোরি তৈরি</div>
+      <div class="story">বন্ধুর স্টোরি</div>
+      <div class="story">ZRX Setu</div>
+      <div class="story">আরও দেখুন</div>
+    </div>
+
+    <div class="composer">
+      <div class="row"><div class="avatar">আপ</div><strong>আপনার পোস্ট</strong></div>
+      <textarea id="postText" placeholder="আপনার মনে কী চলছে?"></textarea>
+      <div class="actions">
+        <button onclick="publishPost()">পোস্ট প্রকাশ করুন</button>
+        <button onclick="alert('ছবি/ভিডিও আপলোড পরের ধাপে যুক্ত হবে।')">📷 ছবি/ভিডিও</button>
+      </div>
+    </div>
+
+    <div id="posts">
+      <article class="post">
+        <div class="row"><div class="avatar">Z</div><div><strong>ZRX Setu</strong><div class="small">স্বাগতম</div></div></div>
+        <p>স্বাগতম ZRX Setu-তে! বন্ধুদের সঙ্গে যুক্ত হোন, আপনার ভাবনা শেয়ার করুন এবং নতুন সংযোগ তৈরি করুন।</p>
+        <div class="actions"><button onclick="likePost(this)">👍 ভালো লাগল</button><button onclick="showComment(this)">💬 মন্তব্য</button><button onclick="alert('শেয়ার সুবিধা পরে যুক্ত হবে।')">↗ শেয়ার</button></div>
+        <div class="comments"></div>
+      </article>
+    </div>
+  </section>
+
+  <aside class="right">
+    <div class="panel"><strong>জন্মদিন</strong><p>🎂 বন্ধুদের বিশেষ দিনে শুভেচ্ছা জানান।</p></div>
+    <div class="panel"><strong>বন্ধু খুঁজুন</strong><p class="small">বন্ধু খোঁজা ও অনুরোধ পাঠানোর সুবিধা পরের ধাপে যুক্ত হবে।</p></div>
+  </aside>
+</main>
+
+<script>
+function publishPost(){
+  const box=document.getElementById('postText');
+  const text=box.value.trim();
+  if(!text){alert('পোস্টে কিছু লিখুন।');return;}
+  const post=document.createElement('article');
+  post.className='post';
+  post.innerHTML='<div class="row"><div class="avatar">আপ</div><div><strong>আপনি</strong><div class="small">এখনই</div></div></div><p></p><div class="actions"><button onclick="likePost(this)">👍 ভালো লাগল</button><button onclick="showComment(this)">💬 মন্তব্য</button><button onclick="alert(\\'শেয়ার সুবিধা পরে যুক্ত হবে।\\')">↗ শেয়ার</button></div><div class="comments"></div>';
+  post.querySelector('p').textContent=text;
+  document.getElementById('posts').prepend(post);
+  box.value='';
+}
+function likePost(button){
+  if(button.dataset.liked==='yes'){button.dataset.liked='no';button.textContent='👍 ভালো লাগল';}
+  else{button.dataset.liked='yes';button.textContent='💙 ভালো লেগেছে';}
+}
+function showComment(button){
+  const area=button.closest('.post').querySelector('.comments');
+  if(area.querySelector('.commentbox'))return;
+  const form=document.createElement('div');
+  form.className='commentbox';
+  form.innerHTML='<input placeholder="মন্তব্য লিখুন"><button>পাঠান</button>';
+  form.querySelector('button').onclick=()=>{
+    const input=form.querySelector('input');
+    const value=input.value.trim();
+    if(!value)return;
+    const comment=document.createElement('p');
+    comment.className='small';
+    comment.textContent='আপনি: '+value;
+    area.insertBefore(comment,form);
+    input.value='';
+  };
+  area.appendChild(form);
+}
+</script>
 </body>
 </html>
