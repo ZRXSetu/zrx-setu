@@ -1,130 +1,44 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZRX Setu</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f0f2f5;color:#1c1e21;font-family:Arial,"Noto Sans Bengali",sans-serif}
-header{position:sticky;top:0;background:white;padding:10px 4%;display:flex;align-items:center;gap:12px;box-shadow:0 1px 4px #0002;z-index:5}
-.logo{font-size:25px;font-weight:bold;color:#1877f2}
-input,textarea{font:inherit}
-.search{background:#f0f2f5;border:0;border-radius:25px;padding:12px;width:min(35%,300px)}
-nav{display:flex;gap:22px;margin:auto;font-size:22px}
-nav a{color:#606770;text-decoration:none;padding:8px}
-nav a:first-child{color:#1877f2;border-bottom:3px solid #1877f2}
-main{max-width:1100px;margin:20px auto;padding:0 12px;display:grid;grid-template-columns:210px minmax(0,600px) 220px;gap:18px}
-.panel,.storyrow,.composer,.post{background:white;border-radius:10px;padding:15px;margin-bottom:15px}
-.menu{padding:12px 8px;border-radius:8px;font-weight:bold}
-.menu:hover{background:#e4e6eb}
-.storyrow{display:flex;gap:10px;overflow:auto}
-.story{min-width:100px;height:145px;border-radius:10px;background:linear-gradient(140deg,#1877f2,#8bc5ff);color:white;display:flex;align-items:end;padding:10px;font-weight:bold}
-.row{display:flex;align-items:center;gap:10px}
-.avatar{width:40px;height:40px;border-radius:50%;background:#dbeafe;color:#1764b0;display:grid;place-items:center;font-weight:bold;flex-shrink:0}
-#postText{width:100%;resize:vertical;border:0;background:#f0f2f5;border-radius:12px;padding:13px;margin-top:10px;min-height:70px}
-button{border:0;border-radius:7px;padding:10px 14px;background:#1877f2;color:white;font-weight:bold;cursor:pointer}
-.actions{display:flex;gap:8px;border-top:1px solid #ddd;padding-top:10px;margin-top:12px}
-.actions button{flex:1;background:#f0f2f5;color:#606770}
-.post p{white-space:pre-wrap;line-height:1.6}
-.commentbox{display:flex;gap:8px;margin-top:10px}
-.commentbox input{flex:1;min-width:0;border:0;border-radius:20px;background:#f0f2f5;padding:10px}
-.small{color:#65676b;font-size:13px}
-@media(max-width:850px){main{grid-template-columns:170px minmax(0,1fr)}.right{display:none}}
-@media(max-width:600px){header{padding:8px}.logo{font-size:20px}.search{width:auto;flex:1}nav{position:fixed;bottom:0;left:0;width:100%;justify-content:space-around;background:white;margin:0;z-index:5}.right,.left{display:none}main{display:block;margin:10px auto;padding:0 8px}.story{min-width:85px;height:120px}.actions button{padding:9px 4px;font-size:13px}body{padding-bottom:55px}}
+*{box-sizing:border-box}body{margin:0;background:#f0f2f5;color:#1c1e21;font-family:Arial,"Noto Sans Bengali",sans-serif;padding-bottom:72px}button,input,textarea{font:inherit}button{cursor:pointer}header{height:58px;background:#fff;display:flex;align-items:center;gap:10px;padding:0 12px;position:sticky;top:0;z-index:4;box-shadow:0 1px 4px #0001}.logo{font-size:22px;font-weight:800;color:#1877f2;white-space:nowrap}.search{flex:1;min-width:0;border:0;border-radius:24px;background:#f0f2f5;padding:12px}.head-msg{border:0;border-radius:50%;width:40px;height:40px;background:#e7f3ff;color:#1877f2;font-size:21px}main{max-width:900px;margin:12px auto;padding:0 9px}.page{display:none}.page.active{display:block}.card,.post,.stories,.composer{background:#fff;border-radius:10px;padding:14px;margin-bottom:13px}.stories{display:flex;gap:9px;overflow:auto}.story{min-width:90px;height:125px;border:0;border-radius:10px;background:linear-gradient(145deg,#1877f2,#8bc5ff);color:#fff;font-weight:bold;padding:8px;display:flex;align-items:end;justify-content:center}.story.add{background:#e7f3ff;color:#1877f2;align-items:center}.row{display:flex;align-items:center;gap:10px}.avatar{width:40px;height:40px;border-radius:50%;background:#dbeafe;color:#1764b0;display:grid;place-items:center;font-weight:bold;flex-shrink:0}textarea{width:100%;min-height:75px;resize:vertical;border:0;border-radius:12px;background:#f0f2f5;padding:13px;margin:10px 0;outline:0}.actions{display:flex;gap:8px;border-top:1px solid #e4e6eb;padding-top:10px;margin-top:10px}.actions button{flex:1}.blue{background:#1877f2;color:#fff;border:0;border-radius:7px;padding:10px 12px;font-weight:bold}.soft{background:#f0f2f5;color:#606770;border:0;border-radius:7px;padding:10px 8px;font-weight:bold}.post p{white-space:pre-wrap;line-height:1.55}.muted{font-size:13px;color:#65676b}.post-media{max-width:100%;max-height:380px;display:block;margin-top:10px;border-radius:8px}.commentbox{display:flex;gap:7px;margin-top:10px}.commentbox input,.chat-form input,.searchline input{flex:1;min-width:0;border:0;border-radius:22px;background:#f0f2f5;padding:11px}.comment{background:#f0f2f5;border-radius:14px;padding:8px 12px;margin-top:7px}.empty{text-align:center;padding:36px 12px;color:#65676b}.searchline,.chat-form{display:flex;gap:8px;margin-top:12px}.chat-list{height:300px;overflow:auto;background:#f7f8fa;padding:12px;border-radius:9px;margin:12px 0}.bubble{background:#e7f3ff;color:#174a88;padding:10px 13px;border-radius:16px;width:max-content;max-width:85%;margin:8px 0 8px auto;white-space:pre-wrap}.bottom{position:fixed;bottom:0;left:0;width:100%;height:64px;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;align-items:center;z-index:8;padding-bottom:env(safe-area-inset-bottom)}.bottom button{flex:1;height:60px;border:0;background:transparent;color:#606770;display:grid;place-items:center;position:relative}.bottom svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.bottom button.active{color:#1877f2}.bottom button.active:before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;background:#1877f2}.bottom button span{font-size:10px;display:none}@media(min-width:700px){main{margin-top:20px}.bottom{max-width:720px;left:50%;transform:translateX(-50%);border-radius:12px 12px 0 0}}@media(max-width:420px){.logo{font-size:19px}.story{min-width:82px}.card,.post,.stories,.composer{padding:12px}.bottom svg{width:23px;height:23px}}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo">ZRX Setu</div>
-  <input class="search" placeholder="ZRX Setu-তে খুঁজুন">
-  <nav aria-label="প্রধান মেনু">
-    <a href="#feed" title="হোম">⌂</a>
-    <a href="#friends" title="বন্ধু">♧</a>
-    <a href="#videos" title="ভিডিও">▶</a>
-    <a href="#messages" title="বার্তা">✉</a>
-  </nav>
-</header>
-
+<header><div class="logo">ZRX Setu</div><input id="globalSearch" class="search" placeholder="ZRX Setu-তে খুঁজুন"><button class="head-msg" data-page="messenger" aria-label="মেসেঞ্জার" title="মেসেঞ্জার">▰</button></header>
 <main>
-  <aside class="left">
-    <div class="panel">
-      <div class="menu">👤 আমার প্রোফাইল</div>
-      <div class="menu" id="friends">👥 বন্ধু</div>
-      <div class="menu" id="messages">💬 বার্তা</div>
-      <div class="menu" id="videos">🎬 ভিডিও</div>
-      <div class="menu">🔔 নোটিফিকেশন</div>
-      <div class="menu">⚙️ সেটিংস</div>
-    </div>
-  </aside>
-
-  <section id="feed">
-    <div class="storyrow">
-      <div class="story">＋ স্টোরি তৈরি</div>
-      <div class="story">বন্ধুর স্টোরি</div>
-      <div class="story">ZRX Setu</div>
-      <div class="story">আরও দেখুন</div>
-    </div>
-
-    <div class="composer">
-      <div class="row"><div class="avatar">আপ</div><strong>আপনার পোস্ট</strong></div>
-      <textarea id="postText" placeholder="আপনার মনে কী চলছে?"></textarea>
-      <div class="actions">
-        <button onclick="publishPost()">পোস্ট প্রকাশ করুন</button>
-        <button onclick="alert('ছবি/ভিডিও আপলোড পরের ধাপে যুক্ত হবে।')">📷 ছবি/ভিডিও</button>
-      </div>
-    </div>
-
-    <div id="posts">
-      <article class="post">
-        <div class="row"><div class="avatar">Z</div><div><strong>ZRX Setu</strong><div class="small">স্বাগতম</div></div></div>
-        <p>স্বাগতম ZRX Setu-তে! বন্ধুদের সঙ্গে যুক্ত হোন, আপনার ভাবনা শেয়ার করুন এবং নতুন সংযোগ তৈরি করুন।</p>
-        <div class="actions"><button onclick="likePost(this)">👍 ভালো লাগল</button><button onclick="showComment(this)">💬 মন্তব্য</button><button onclick="alert('শেয়ার সুবিধা পরে যুক্ত হবে।')">↗ শেয়ার</button></div>
-        <div class="comments"></div>
-      </article>
-    </div>
-  </section>
-
-  <aside class="right">
-    <div class="panel"><strong>জন্মদিন</strong><p>🎂 বন্ধুদের বিশেষ দিনে শুভেচ্ছা জানান।</p></div>
-    <div class="panel"><strong>বন্ধু খুঁজুন</strong><p class="small">বন্ধু খোঁজা ও অনুরোধ পাঠানোর সুবিধা পরের ধাপে যুক্ত হবে।</p></div>
-  </aside>
+<section id="home" class="page active">
+ <div class="stories" id="stories"><button class="story add" id="addStory">＋<br>স্টোরি তৈরি</button><div class="story">বন্ধুর স্টোরি</div><div class="story">ZRX Setu</div><div class="story">আরও দেখুন</div></div>
+ <div class="composer"><div class="row"><div class="avatar">আপ</div><b>আপনার পোস্ট</b></div><textarea id="postText" placeholder="আপনার মনে কী চলছে?"></textarea><input id="mediaFile" type="file" accept="image/*,video/*" multiple hidden><div id="fileLabel" class="muted"></div><div class="actions"><button class="soft" id="pickMedia">📷 ছবি/ভিডিও</button><button class="blue" id="publish">পোস্ট প্রকাশ করুন</button></div></div>
+ <div id="feed"><article class="post"><div class="row"><div class="avatar">Z</div><div><b>ZRX Setu</b><div class="muted">স্বাগতম</div></div></div><p>স্বাগতম ZRX Setu-তে! বন্ধুদের সঙ্গে যুক্ত হোন, আপনার ভাবনা শেয়ার করুন এবং নতুন সংযোগ তৈরি করুন।</p><div class="actions"><button class="soft like">👍 ভালো লাগল</button><button class="soft comment-open">💬 মন্তব্য</button><button class="soft share">↗ শেয়ার</button></div><div class="comments"></div></article></div>
+</section>
+<section id="friends" class="page"><div class="card"><h3>👥 বন্ধু খুঁজুন</h3><p class="muted">বন্ধুদের নাম লিখে খোঁজার ব্যবস্থা। বাস্তব ব্যবহারকারী ও বন্ধু অনুরোধ দেখাতে ডেটাবেস সংযোগ লাগবে।</p><div class="searchline"><input id="friendName" placeholder="বন্ধুর নাম লিখুন"><button class="blue" id="findFriend">খুঁজুন</button></div><div id="friendResult" class="empty">এখনো কোনো বন্ধু তালিকা যুক্ত হয়নি।</div></div></section>
+<section id="videos" class="page"><div class="card"><h3>🎬 ভিডিও</h3><div class="empty">ভিডিও ফিড ও ভিডিও আপলোডের সুবিধা পরের ধাপে যুক্ত হবে।</div></div></section>
+<section id="messenger" class="page"><div class="card"><h3>💬 মেসেঞ্জার</h3><p class="muted">এটি আপাতত এই ডিভাইসের পরীক্ষামূলক চ্যাট। অন্য ব্যবহারকারীর কাছে বার্তা পাঠাতে সার্ভার ও অ্যাকাউন্ট সংযোগ লাগবে।</p><div class="chat-list" id="chatList"><div class="muted">ZRX Setu মেসেঞ্জারে স্বাগতম। বার্তা লিখে পরীক্ষা করুন।</div></div><form id="chatForm" class="chat-form"><input id="chatText" placeholder="বার্তা লিখুন..."><button class="blue">পাঠান</button></form></div></section>
+<section id="notifications" class="page"><div class="card"><h3>🔔 নোটিফিকেশন</h3><div class="empty">এখনো কোনো নোটিফিকেশন নেই।</div></div></section>
+<section id="menu" class="page"><div class="card"><h3>☰ মেনু</h3><button class="soft" data-page="home">🏠 হোম</button> <button class="soft" data-page="friends">👥 বন্ধু</button> <button class="soft" data-page="videos">🎬 ভিডিও</button> <button class="soft" data-page="messenger">💬 মেসেঞ্জার</button><p class="muted">প্রোফাইল, সেটিংস ও অন্যান্য সুবিধা পরের ধাপে তৈরি হবে।</p></div></section>
 </main>
-
+<nav class="bottom" aria-label="প্রধান মেনু">
+<button class="active" data-page="home" aria-label="হোম" title="হোম"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg></button>
+<button data-page="friends" aria-label="বন্ধু" title="বন্ধু"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 3.5a4 4 0 0 1 0 7.5M18 14a4 4 0 0 1 4 4v3"/></svg></button>
+<button data-page="videos" aria-label="ভিডিও" title="ভিডিও"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></button>
+<button data-page="messenger" aria-label="মেসেঞ্জার" title="মেসেঞ্জার"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.8-4.2A8 8 0 0 1 3 11.5 8.5 8.5 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5z"/><path d="m7 14 4-4 3 2 3-2-4 4-3-2z"/></svg></button>
+<button data-page="notifications" aria-label="নোটিফিকেশন" title="নোটিফিকেশন"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
+<button data-page="menu" aria-label="মেনু" title="মেনু"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+</nav>
 <script>
-function publishPost(){
-  const box=document.getElementById('postText');
-  const text=box.value.trim();
-  if(!text){alert('পোস্টে কিছু লিখুন।');return;}
-  const post=document.createElement('article');
-  post.className='post';
-  post.innerHTML='<div class="row"><div class="avatar">আপ</div><div><strong>আপনি</strong><div class="small">এখনই</div></div></div><p></p><div class="actions"><button onclick="likePost(this)">👍 ভালো লাগল</button><button onclick="showComment(this)">💬 মন্তব্য</button><button onclick="alert(\\'শেয়ার সুবিধা পরে যুক্ত হবে।\\')">↗ শেয়ার</button></div><div class="comments"></div>';
-  post.querySelector('p').textContent=text;
-  document.getElementById('posts').prepend(post);
-  box.value='';
-}
-function likePost(button){
-  if(button.dataset.liked==='yes'){button.dataset.liked='no';button.textContent='👍 ভালো লাগল';}
-  else{button.dataset.liked='yes';button.textContent='💙 ভালো লেগেছে';}
-}
-function showComment(button){
-  const area=button.closest('.post').querySelector('.comments');
-  if(area.querySelector('.commentbox'))return;
-  const form=document.createElement('div');
-  form.className='commentbox';
-  form.innerHTML='<input placeholder="মন্তব্য লিখুন"><button>পাঠান</button>';
-  form.querySelector('button').onclick=()=>{
-    const input=form.querySelector('input');
-    const value=input.value.trim();
-    if(!value)return;
-    const comment=document.createElement('p');
-    comment.className='small';
-    comment.textContent='আপনি: '+value;
-    area.insertBefore(comment,form);
-    input.value='';
-  };
-  area.appendChild(form);
-}
+function openPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));
+function wirePost(article){article.querySelector('.like')?.addEventListener('click',e=>{let b=e.currentTarget;let yes=b.dataset.liked==='1';b.dataset.liked=yes?'0':'1';b.textContent=yes?'👍 ভালো লাগল':'💙 ভালো লেগেছে'});article.querySelector('.comment-open')?.addEventListener('click',()=>{let area=article.querySelector('.comments');if(area.querySelector('.commentbox'))return;let form=document.createElement('div');form.className='commentbox';let input=document.createElement('input');input.placeholder='মন্তব্য লিখুন';let send=document.createElement('button');send.className='blue';send.textContent='পাঠান';send.onclick=()=>{if(!input.value.trim())return;let c=document.createElement('div');c.className='comment';c.textContent='আপনি: '+input.value.trim();area.insertBefore(c,form);input.value=''};form.append(input,send);area.append(form)});article.querySelector('.share')?.addEventListener('click',async()=>{try{if(navigator.share)await navigator.share({title:'ZRX Setu',url:location.href});else{await navigator.clipboard.writeText(location.href);alert('লিংক কপি হয়েছে')}}catch(e){}})}
+document.querySelectorAll('.post').forEach(wirePost);
+let files=[];const picker=document.getElementById('mediaFile');document.getElementById('pickMedia').onclick=()=>picker.click();picker.onchange=()=>{files=Array.from(picker.files||[]);document.getElementById('fileLabel').textContent=files.length?files.length+'টি ফাইল নির্বাচিত হয়েছে':''};
+document.getElementById('publish').onclick=()=>{let text=document.getElementById('postText').value.trim();if(!text&&!files.length){alert('পোস্ট লিখুন অথবা ছবি/ভিডিও নির্বাচন করুন।');return}let post=document.createElement('article');post.className='post';let head=document.createElement('div');head.className='row';let avatar=document.createElement('div');avatar.className='avatar';avatar.textContent='আপ';let name=document.createElement('b');name.textContent='আপনি';head.append(avatar,name);post.append(head);if(text){let p=document.createElement('p');p.textContent=text;post.append(p)}files.forEach(f=>{let m=f.type.startsWith('video/')?document.createElement('video'):document.createElement('img');m.src=URL.createObjectURL(f);m.className='post-media';if(m.tagName==='VIDEO')m.controls=true;else m.alt='পোস্টের ছবি';post.append(m)});let actions=document.createElement('div');actions.className='actions';[['like','👍 ভালো লাগল'],['comment-open','💬 মন্তব্য'],['share','↗ শেয়ার']].forEach(([cls,label])=>{let b=document.createElement('button');b.className='soft '+cls;b.textContent=label;actions.append(b)});let comments=document.createElement('div');comments.className='comments';post.append(actions,comments);document.getElementById('feed').prepend(post);wirePost(post);document.getElementById('postText').value='';picker.value='';files=[];document.getElementById('fileLabel').textContent=''};
+document.getElementById('addStory').onclick=()=>{let input=document.createElement('input');input.type='file';input.accept='image/*,video/*';input.onchange=()=>{if(!input.files.length)return;let s=document.createElement('div');s.className='story';s.textContent='আপনার স্টোরি';s.style.backgroundImage='linear-gradient(#0002,#0008),url('+URL.createObjectURL(input.files[0])+')';s.style.backgroundSize='cover';s.style.backgroundPosition='center';document.getElementById('stories').insertBefore(s,document.getElementById('stories').children[1])};input.click()};
+document.getElementById('chatForm').onsubmit=e=>{e.preventDefault();let input=document.getElementById('chatText');if(!input.value.trim())return;let bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=input.value.trim();document.getElementById('chatList').append(bubble);input.value='';document.getElementById('chatList').scrollTop=99999};
+document.getElementById('findFriend').onclick=()=>{let q=document.getElementById('friendName').value.trim();document.getElementById('friendResult').textContent=q?'“'+q+'” নামটি খুঁজতে বাস্তব ব্যবহারকারী ডেটাবেস এখনো সংযুক্ত করা হয়নি।':'আগে বন্ধুর নাম লিখুন।'};
+document.getElementById('globalSearch').onkeydown=e=>{if(e.key==='Enter'){openPage('friends');document.getElementById('friendName').value=e.target.value;document.getElementById('findFriend').click()}};
 </script>
-</body>
-</html>
+</body></html>
